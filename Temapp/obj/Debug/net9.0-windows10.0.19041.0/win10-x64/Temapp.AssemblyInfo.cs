@@ -17,7 +17,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Temapp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+8a8bda4cd5c357cdac751dc52b911eea94120ef8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+c2c9d078f454ba2cd99c52f6eeebb48d656a65f2")]
 [assembly: System.Reflection.AssemblyProductAttribute("Temapp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Temapp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
