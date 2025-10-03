@@ -6,6 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+// Register HttpClient and SupabaseService
+builder.Services.AddHttpClient<websimulador.Services.SupabaseService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

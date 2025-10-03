@@ -2,6 +2,43 @@
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+@using websimulador.Model
+@inject websimulador.Services.SupabaseService Supabase
 
-Welcome to your new app.
+<h1>Simulador - Datos de sensores</h1>
+
+<p>Los datos guardados en Supabase se muestran aquí. Actualiza la página para recargar.</p>
+
+@if (items == null)
+{
+	<p><em>Cargando...</em></p>
+}
+else if (!items.Any())
+{
+	<p>No se encontraron registros.</p>
+}
+else
+{
+	<div class="sensor-grid">
+		@foreach (var it in items.OrderByDescending(i => i.CreatedAt))
+		{
+			<div class="sensor-card">
+				<div class="sensor-header">@it.DeviceId ?? "Desconocido"</div>
+				<div class="sensor-body">
+					<div><strong>Temp:</strong> @it.Temperature?.ToString("F1") °C</div>
+					<div><strong>Humedad:</strong> @it.Humidity?.ToString("F1") %</div>
+					<div class="muted">@it.CreatedAt?.ToString("g")</div>
+				</div>
+			</div>
+		}
+	</div>
+}
+
+@code {
+	private List<SensorData>? items;
+
+	protected override async Task OnInitializedAsync()
+	{
+		items = await Supabase.GetAllAsync();
+	}
+}
